@@ -1,3 +1,8 @@
+*.o
+qrc_qml.cpp
+Makefile
+.qmake.stash
+proyecto
 build/
 .qtcreator/
 *.pro.user
