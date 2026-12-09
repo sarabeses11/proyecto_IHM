@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/">
+        <file>main.qml</file>
+        <file>VistaGeneral.qml</file>
+        <file>DetalleInvernadero.qml</file>
+        <file>AlarmaHelada.qml</file>
+        <file>TendenciasHistorico.qml</file>
+        <file>ProgramacionUmbrales.qml</file>
+        <file>DialogoConfirmacion.qml</file>
+    </qresource>
+</RCC>
