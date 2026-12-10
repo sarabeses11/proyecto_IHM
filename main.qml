@@ -83,7 +83,7 @@ ApplicationWindow {
 
                 Repeater {
                     model: [
-                        { id: "general", icono: "⌂", texto: "Inicio" },
+                        { id: "general", icono: "🏠", texto: "Inicio" },
                         { id: "alarma", icono: "🔔", texto: "Alarmas" },
                         { id: "detalle", icono: "⚙", texto: "Control" },
                         { id: "tendencias", icono: "📈", texto: "Histórico" },

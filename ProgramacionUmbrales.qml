@@ -71,7 +71,7 @@ Item {
 
         // Umbrales de alarma
         Rectangle {
-            Layout.preferredWidth: 360
+            Layout.preferredWidth: 260
             Layout.fillHeight: true
             radius: 12
             color: "#FFFFFF"
