@@ -1,11 +1,24 @@
 <RCC>
     <qresource prefix="/">
         <file>main.qml</file>
-        <file>VistaGeneral.qml</file>
-        <file>DetalleInvernadero.qml</file>
-        <file>AlarmaHelada.qml</file>
-        <file>TendenciasHistorico.qml</file>
-        <file>ProgramacionUmbrales.qml</file>
-        <file>DialogoConfirmacion.qml</file>
+        <file>AlarmDetailView.qml</file>
+        <file>AlarmsListView.qml</file>
+        <file>AlarmStatusBar.qml</file>
+        <file>AppIcon.qml</file>
+        <file>ConfirmDialog.qml</file>
+        <file>GreenhouseCard.qml</file>
+        <file>GreenhouseDetailView.qml</file>
+        <file>InfrastructureView.qml</file>
+        <file>LoginView.qml</file>
+        <file>OverviewView.qml</file>
+        <file>ProposalsView.qml</file>
+        <file>PrototypeState.qml</file>
+        <file>qmldir</file>
+        <file>qmldir.qml</file>
+        <file>ScheduleThresholdsView.qml</file>
+        <file>SideNav.qml</file>
+        <file>StatusPill.qml</file>
+        <file>Theme.qml</file>
+        <file>TrendsHistoryView.qml</file>
     </qresource>
 </RCC>
