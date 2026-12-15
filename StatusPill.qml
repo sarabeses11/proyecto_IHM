@@ -30,11 +30,12 @@ Rectangle {
         if (status === "ALARMA" || status === "CRÍTICA") return "alert-triangle"
         if (status === "ALTA") return "alert-diamond"
         if (status === "AVISO") return "info-circle"
-        if (status === "MANUAL" || status === "AUTOMATICO") return "hand"
+        if (status === "MANUAL") return "hand"
+        if (status === "AUTOMATICO") return "auto"
         return "check-circle"
     }
 
-    implicitHeight: compact ? 26 : 34
+    implicitHeight: compact ? 28 : 34
     implicitWidth: row.implicitWidth + (compact ? 18 : 26)
     radius: implicitHeight / 2
     color: bgColor
@@ -57,7 +58,7 @@ Rectangle {
             text: pill.customText !== "" ? pill.customText : pill.status
             color: pill.fgColor
             font.family: Theme.fontFamily
-            font.pixelSize: pill.compact ? 12 : 14
+            font.pixelSize: pill.compact ? 13 : 14
             font.bold: true
         }
     }

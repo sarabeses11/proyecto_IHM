@@ -179,13 +179,48 @@ Canvas {
                 ctx.stroke();
             }
         } else if (name === "flame") {
+            // Llama asimétrica con lengua lateral y núcleo relleno: no se confunde con la gota (Q-08)
             ctx.beginPath();
-            ctx.moveTo(12, 3);
-            ctx.bezierCurveTo(17, 8, 19, 12, 18, 16);
-            ctx.bezierCurveTo(17, 19.5, 14.5, 21, 12, 21);
-            ctx.bezierCurveTo(9.5, 21, 7, 19.5, 6, 16);
-            ctx.bezierCurveTo(5, 12, 8, 9, 12, 3);
+            ctx.moveTo(12, 21.5);
+            ctx.bezierCurveTo(7.5, 21.5, 4.8, 18.4, 4.8, 14.6);
+            ctx.bezierCurveTo(4.8, 11.2, 7, 9.2, 8, 6.2);
+            ctx.bezierCurveTo(9.6, 7.8, 10.2, 9.4, 10.2, 11);
+            ctx.bezierCurveTo(11.8, 8.4, 13.2, 5.6, 13, 2);
+            ctx.bezierCurveTo(16.6, 4.8, 19.2, 9.4, 19.2, 14.6);
+            ctx.bezierCurveTo(19.2, 18.4, 16.5, 21.5, 12, 21.5);
+            ctx.closePath();
             ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(12, 19);
+            ctx.bezierCurveTo(10, 19, 9.3, 17.2, 10.2, 15.6);
+            ctx.bezierCurveTo(10.9, 14.4, 12, 13.4, 12.2, 11.6);
+            ctx.bezierCurveTo(13.8, 13, 14.9, 14.8, 14.4, 16.8);
+            ctx.bezierCurveTo(14.1, 18.2, 13.2, 19, 12, 19);
+            ctx.closePath();
+            ctx.fill();
+        } else if (name === "auto") {
+            // Modo Automático: flecha circular (distinto de la mano de Manual, Q-16 / H4)
+            ctx.beginPath();
+            ctx.arc(12, 12, 7.5, -0.35 * Math.PI, 1.35 * Math.PI, false);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(14.2, 2.6); ctx.lineTo(16.6, 5.2); ctx.lineTo(13.2, 6.6);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(12, 12, 2, 0, Math.PI * 2);
+            ctx.fill();
+        } else if (name === "lock") {
+            ctx.beginPath();
+            ctx.roundedRect(5, 11, 14, 10, 2, 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(8, 11); ctx.lineTo(8, 8);
+            ctx.arc(12, 8, 4, Math.PI, 0, false);
+            ctx.lineTo(16, 11);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(12, 16, 1.4, 0, Math.PI * 2);
+            ctx.fill();
         } else if (name === "window") {
             ctx.beginPath();
             ctx.moveTo(12, 4); ctx.lineTo(21, 19); ctx.lineTo(3, 19);

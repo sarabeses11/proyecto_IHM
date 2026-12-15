@@ -38,8 +38,11 @@ ApplicationWindow {
             Layout.fillHeight: true
             spacing: 0
 
+            // Q-01: dentro de un RowLayout hay que fijar el ancho preferido; si no, el menú se queda estrecho
             SideNav {
                 Layout.fillHeight: true
+                Layout.fillWidth: false
+                Layout.preferredWidth: PrototypeState.isPanel ? 114 : 236
             }
 
             Item {
@@ -110,7 +113,7 @@ ApplicationWindow {
             text: PrototypeState.toastMessage
             color: "#FFFFFF"
             font.family: Theme.fontFamily
-            font.pixelSize: 13
+            font.pixelSize: 14
             font.bold: true
             elide: Text.ElideRight
         }

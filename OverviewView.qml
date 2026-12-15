@@ -33,9 +33,9 @@ Item {
             Repeater {
                 model: ["Todos", "Tomate", "Pimiento"]
                 delegate: Rectangle {
-                    height: 36
-                    width: lblF.implicitWidth + 28
-                    radius: 18
+                    height: Theme.touchMinHeight
+                    width: lblF.implicitWidth + 32
+                    radius: 24
                     color: PrototypeState.cropFilter === modelData ? Theme.bgDark : Theme.bgSurface
                     border.color: Theme.borderStrong
                     MouseArea {
@@ -47,7 +47,7 @@ Item {
                         id: lblF
                         anchors.centerIn: parent
                         text: modelData
-                        font.family: Theme.fontFamily; font.pixelSize: 13; font.bold: true
+                        font.family: Theme.fontFamily; font.pixelSize: 15; font.bold: true
                         color: PrototypeState.cropFilter === modelData ? "#FFFFFF" : Theme.textPrimary
                     }
                 }
@@ -115,7 +115,7 @@ Item {
                 Item { Layout.fillWidth: true }
                 Text {
                     text: "Pulsa un invernadero para ver sectores y actuadores"
-                    font.family: Theme.fontFamily; font.pixelSize: 13; color: Theme.textMuted
+                    font.family: Theme.fontFamily; font.pixelSize: 14; color: Theme.textMuted
                 }
             }
         }
@@ -142,11 +142,11 @@ Item {
                 Repeater {
                     model: ["Todos", "Tomate", "Pimiento"]
                     delegate: Rectangle {
-                        height: 34; width: fPc.implicitWidth + 24; radius: 17
+                        height: 36; width: fPc.implicitWidth + 28; radius: 18
                         color: PrototypeState.cropFilter === modelData ? Theme.bgDark : Theme.bgSurface
                         border.color: Theme.borderStrong
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: PrototypeState.cropFilter = modelData }
-                        Text { id: fPc; anchors.centerIn: parent; text: modelData; font.pixelSize: 13; font.bold: true; color: PrototypeState.cropFilter === modelData ? "#FFF" : Theme.textPrimary }
+                        Text { id: fPc; anchors.centerIn: parent; text: modelData; font.pixelSize: 14; font.bold: true; color: PrototypeState.cropFilter === modelData ? "#FFF" : Theme.textPrimary }
                     }
                 }
 
@@ -159,18 +159,20 @@ Item {
                         id: extRowPc
                         anchors.centerIn: parent
                         spacing: 14
-                        Text { text: "Exterior:"; font.pixelSize: 13; font.bold: true; color: Theme.textSecondary }
-                        Text { text: PrototypeState.exteriorTemp.toFixed(1).replace(".", ",") + " °C"; font.pixelSize: 14; font.bold: true; color: Theme.textPrimary }
-                        Text { text: PrototypeState.exteriorHumidity + " % HR"; font.pixelSize: 13; color: Theme.textSecondary }
-                        Text { text: PrototypeState.exteriorRadiation + " W/m²"; font.pixelSize: 13; color: Theme.textSecondary }
+                        Text { text: "Exterior:"; font.pixelSize: 14; font.bold: true; color: Theme.textSecondary }
+                        Text { text: PrototypeState.exteriorTemp.toFixed(1).replace(".", ",") + " °C"; font.pixelSize: 16; font.bold: true; color: Theme.textPrimary }
+                        Text { text: PrototypeState.exteriorHumidity + " % HR"; font.pixelSize: 14; color: Theme.textSecondary }
+                        Text { text: PrototypeState.exteriorRadiation + " W/m²"; font.pixelSize: 14; color: Theme.textSecondary }
                     }
                 }
             }
 
             // 3 tarjetas de invernadero
+            // Q-01: un RowLayout dentro de un ColumnLayout tiene fillHeight=true por defecto y se comía la bandeja
             RowLayout {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 205
+                Layout.fillHeight: false
+                Layout.preferredHeight: 210
                 spacing: 14
 
                 Repeater {
@@ -208,7 +210,7 @@ Item {
                         Item { Layout.fillWidth: true }
                         Button {
                             text: "Ver bandeja completa →"
-                            font.pixelSize: 13
+                            font.pixelSize: 14
                             onClicked: PrototypeState.currentRoute = "proposals"
                         }
                     }
@@ -241,7 +243,7 @@ Item {
                                     Text {
                                         visible: modelData.note !== ""
                                         text: "Nota: «" + modelData.note + "» (" + modelData.time + ")"
-                                        font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textSecondary
+                                        font.family: Theme.fontFamily; font.pixelSize: 13; color: Theme.textSecondary
                                     }
                                 }
 
@@ -249,16 +251,7 @@ Item {
                                     visible: PrototypeState.canApproveProposals()
                                     text: "Rechazar"
                                     implicitHeight: 36
-                                    onClicked: {
-                                        PrototypeState.requestConfirm(
-                                            "Rechazar propuesta " + modelData.id,
-                                            "Se rechazará la propuesta de " + modelData.author + " («" + modelData.action + "») y se notificará el motivo.",
-                                            "",
-                                            "Rechazar",
-                                            false,
-                                            function() { PrototypeState.resolveProposal(modelData.id, false, "Descartada por operaria"); }
-                                        )
-                                    }
+                                    onClicked: PrototypeState.requestRejectProposal(modelData)
                                     background: Rectangle { radius: 18; color: Theme.bgSurface; border.color: Theme.borderStrong; border.width: 1.5 }
                                 }
 
@@ -266,16 +259,7 @@ Item {
                                     visible: PrototypeState.canApproveProposals()
                                     text: "Aprobar"
                                     implicitHeight: 36
-                                    onClicked: {
-                                        PrototypeState.requestConfirm(
-                                            "Aprobar y ejecutar propuesta " + modelData.id,
-                                            "Se aplicará en " + modelData.greenhouseLabel + ": " + modelData.action + ".",
-                                            "",
-                                            "Aprobar y ejecutar",
-                                            false,
-                                            function() { PrototypeState.resolveProposal(modelData.id, true, ""); }
-                                        )
-                                    }
+                                    onClicked: PrototypeState.requestApproveProposal(modelData)
                                     background: Rectangle { radius: 18; color: Theme.bgDark }
                                     contentItem: Text { text: parent.text; color: "#FFF"; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; leftPadding: 14; rightPadding: 14 }
                                 }
@@ -284,8 +268,8 @@ Item {
                     }
 
                     Text {
-                        text: "RESUELTAS HOY"
-                        font.family: Theme.fontFamily; font.pixelSize: 12; font.bold: true; color: Theme.textMuted
+                        text: "RESUELTAS RECIENTEMENTE"
+                        font.family: Theme.fontFamily; font.pixelSize: 13; font.bold: true; color: Theme.textMuted
                         Layout.topMargin: 6
                     }
 
@@ -307,11 +291,11 @@ Item {
                                 Text {
                                     Layout.fillWidth: true
                                     text: modelData.author + " · " + modelData.greenhouseLabel + " · " + modelData.action
-                                    font.pixelSize: 13; color: Theme.textSecondary; elide: Text.ElideRight
+                                    font.pixelSize: 14; color: Theme.textSecondary; elide: Text.ElideRight
                                 }
                                 Text {
                                     text: modelData.status + " por " + modelData.reviewer + " · " + (modelData.status === "Rechazada" ? "«" + modelData.resolutionNote + "»" : modelData.time)
-                                    font.pixelSize: 12; color: Theme.textMuted
+                                    font.pixelSize: 13; color: Theme.textMuted
                                 }
                             }
                         }
@@ -339,11 +323,11 @@ Item {
                 RowLayout {
                     Layout.fillWidth: true
                     Text {
-                        text: "Alarmas activas (" + PrototypeState.alarms.length + ")"
+                        text: "Alarmas activas (" + PrototypeState.activeAlarmCount + ")"
                         font.family: Theme.fontFamily; font.pixelSize: 17; font.bold: true; color: Theme.textPrimary
                     }
                     Item { Layout.fillWidth: true }
-                    Button { text: "Ver todas"; font.pixelSize: 12; onClicked: PrototypeState.currentRoute = "alarms" }
+                    Button { text: "Ver todas"; font.pixelSize: 14; onClicked: PrototypeState.currentRoute = "alarms" }
                 }
 
                 ListView {
@@ -357,6 +341,7 @@ Item {
                         width: ListView.view.width
                         height: 82
                         radius: 10
+                        opacity: modelData.inhibited ? 0.6 : 1.0
                         color: modelData.priority === "CRÍTICA" ? Theme.criticalBg : Theme.bgSurface
                         border.color: modelData.priority === "CRÍTICA" ? Theme.criticalBorder : Theme.borderDefault
                         border.width: modelData.priority === "CRÍTICA" ? 1.8 : 1
@@ -386,8 +371,11 @@ Item {
                                     elide: Text.ElideRight; Layout.fillWidth: true
                                 }
                                 Text {
-                                    text: "Inv. " + modelData.greenhouseId + " · " + modelData.since + (modelData.acknowledged ? " · reconocida" : " · sin reconocer")
-                                    font.pixelSize: 12; color: Theme.textSecondary
+                                    text: modelData.inhibited
+                                          ? ("Inv. " + modelData.greenhouseId + " · INHIBIDA")
+                                          : ("Inv. " + modelData.greenhouseId + " · " + modelData.since + (modelData.acknowledged ? " · reconocida" : " · sin reconocer"))
+                                    font.pixelSize: 13; color: Theme.textSecondary
+                                    font.bold: !modelData.acknowledged && !modelData.inhibited
                                 }
                             }
                         }
@@ -397,10 +385,12 @@ Item {
                 Button {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 50
-                    text: "Abrir alarma de helada"
+                    readonly property var topAlarm: PrototypeState.getMostSevereAlarm()
+                    visible: topAlarm !== null
+                    text: topAlarm ? ("Abrir alarma más grave (" + topAlarm.id + ")") : ""
                     font.family: Theme.fontFamily; font.pixelSize: 15; font.bold: true
-                    onClicked: PrototypeState.openAlarmDetail("AL-01")
-                    background: Rectangle { radius: Theme.radiusButton; color: Theme.criticalMain }
+                    onClicked: PrototypeState.openAlarmDetail(topAlarm.id)
+                    background: Rectangle { radius: Theme.radiusButton; color: parent.topAlarm && parent.topAlarm.priority === "CRÍTICA" ? Theme.criticalMain : Theme.bgDark }
                     contentItem: Text { text: parent.text; font: parent.font; color: "#FFFFFF"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                 }
             }

@@ -83,7 +83,7 @@ Rectangle {
                                 Text {
                                     Layout.alignment: Qt.AlignHCenter
                                     text: modelData.subtitle
-                                    font.family: Theme.fontFamily; font.pixelSize: 12
+                                    font.family: Theme.fontFamily; font.pixelSize: 13
                                     color: chosenPlatform === modelData.id ? "#D1D5DB" : Theme.textSecondary
                                 }
                             }
@@ -138,7 +138,7 @@ Rectangle {
                                 Text {
                                     Layout.fillWidth: true
                                     text: modelData.perms
-                                    font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textSecondary
+                                    font.family: Theme.fontFamily; font.pixelSize: 13; color: Theme.textSecondary
                                     wrapMode: Text.WordWrap
                                 }
                             }

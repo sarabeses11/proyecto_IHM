@@ -66,7 +66,7 @@ Escenario de demostración con el valor de maqueta cargado:
 
 Requisitos: **Qt 6** (probado con Qt 6.11.2, MinGW 64-bit) y Qt Creator.
 
-1. Abre `proyecto_mar.pro` en Qt Creator y selecciona el kit *Desktop Qt 6.x MinGW 64-bit*.
+1. Abre `proyecto.pro` en Qt Creator y selecciona el kit *Desktop Qt 6.x MinGW 64-bit*.
 2. Comprueba que `qml.qrc` incluye todos los `.qml` y el archivo `qmldir`.
 3. *Build → Run qmake*, *Clean All* y *Rebuild All*.
 4. Ejecuta con el botón Run (Ctrl+R).
@@ -74,7 +74,7 @@ Requisitos: **Qt 6** (probado con Qt 6.11.2, MinGW 64-bit) y Qt Creator.
 Desde terminal:
 
 ```
-qmake6 && make && ./proyecto_mar
+qmake6 && make && ./proyecto
 ```
 
-(En Windows con MinGW, `mingw32-make` en lugar de `make`, y el ejecutable queda en `build/.../debug/proyecto_mar.exe`).
+(En Windows con MinGW, `mingw32-make` en lugar de `make`, y el ejecutable queda en `build/.../debug/proyecto.exe`).

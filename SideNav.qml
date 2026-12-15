@@ -5,7 +5,7 @@ import QtQuick.Layouts
 // Menú principal de navegación global adaptado a Panel (botones grandes) y PC (lista con etiquetas)
 Rectangle {
     id: nav
-    width: PrototypeState.isPanel ? 104 : 210
+    implicitWidth: PrototypeState.isPanel ? 114 : 236
     color: Theme.bgSurface
 
     Rectangle {
@@ -90,7 +90,7 @@ Rectangle {
                                 anchors.centerIn: parent
                                 text: modelData.badge
                                 color: "#FFF"
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                                 font.bold: true
                             }
                         }
@@ -100,7 +100,7 @@ Rectangle {
                         Layout.alignment: Qt.AlignHCenter
                         text: modelData.label
                         font.family: Theme.fontFamily
-                        font.pixelSize: 12
+                        font.pixelSize: 13
                         font.bold: navBtn.active
                         color: navBtn.active ? Theme.textPrimary : Theme.textSecondary
                     }
@@ -138,7 +138,7 @@ Rectangle {
                             anchors.centerIn: parent
                             text: modelData.badge
                             color: "#FFF"
-                            font.pixelSize: 11
+                            font.pixelSize: 12
                             font.bold: true
                         }
                     }
@@ -152,7 +152,7 @@ Rectangle {
         Rectangle {
             visible: PrototypeState.isPanel
             Layout.fillWidth: true
-            Layout.preferredHeight: 56
+            Layout.preferredHeight: 60
             radius: Theme.radiusButton
             color: PrototypeState.currentRoute === "schedule" ? "#ECEFF3" : "transparent"
             border.color: Theme.borderDefault
@@ -165,7 +165,7 @@ Rectangle {
                 anchors.centerIn: parent
                 spacing: 2
                 AppIcon { Layout.alignment: Qt.AlignHCenter; name: "calendar"; iconColor: Theme.textSecondary; implicitWidth: 18; implicitHeight: 18 }
-                Text { Layout.alignment: Qt.AlignHCenter; text: "Prog."; font.pixelSize: 11; color: Theme.textSecondary }
+                Text { Layout.alignment: Qt.AlignHCenter; text: "Programación"; font.pixelSize: 13; color: Theme.textSecondary }
             }
         }
     }

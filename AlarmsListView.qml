@@ -30,11 +30,11 @@ Item {
             Repeater {
                 model: ["Todas", "CRÍTICA", "ALTA", "AVISO"]
                 delegate: Rectangle {
-                    height: 36; width: pLbl.implicitWidth + 24; radius: 18
+                    height: Theme.controlHeight; width: pLbl.implicitWidth + 28; radius: height / 2
                     color: root.priorityFilter === modelData ? Theme.bgDark : Theme.bgSurface
                     border.color: Theme.borderStrong
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.priorityFilter = modelData }
-                    Text { id: pLbl; anchors.centerIn: parent; text: modelData; font.pixelSize: 13; font.bold: true; color: root.priorityFilter === modelData ? "#FFF" : Theme.textPrimary }
+                    Text { id: pLbl; anchors.centerIn: parent; text: modelData; font.family: Theme.fontFamily; font.pixelSize: 14; font.bold: true; color: root.priorityFilter === modelData ? "#FFF" : Theme.textPrimary }
                 }
             }
         }
@@ -46,11 +46,11 @@ Item {
             Repeater {
                 model: [ { id: 0, label: "Todos" }, { id: 1, label: "Inv. 1" }, { id: 2, label: "Inv. 2" }, { id: 3, label: "Inv. 3" } ]
                 delegate: Rectangle {
-                    height: 32; width: gLbl.implicitWidth + 20; radius: 16
+                    height: Theme.controlHeight; width: gLbl.implicitWidth + 28; radius: height / 2
                     color: root.ghFilter === modelData.id ? "#E5E7EB" : Theme.bgSurface
                     border.color: Theme.borderDefault
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.ghFilter = modelData.id }
-                    Text { id: gLbl; anchors.centerIn: parent; text: modelData.label; font.pixelSize: 12; font.bold: root.ghFilter === modelData.id; color: Theme.textPrimary }
+                    Text { id: gLbl; anchors.centerIn: parent; text: modelData.label; font.family: Theme.fontFamily; font.pixelSize: 14; font.bold: root.ghFilter === modelData.id; color: Theme.textPrimary }
                 }
             }
             Item { Layout.fillWidth: true }
@@ -71,10 +71,11 @@ Item {
             delegate: Rectangle {
                 visible: root.matches(modelData)
                 width: ListView.view.width
-                height: visible ? (PrototypeState.isPanel ? 102 : 88) : 0
+                height: visible ? (PrototypeState.isPanel ? 110 : 96) : 0
                 radius: Theme.radiusCard
-                color: modelData.priority === "CRÍTICA" ? Theme.criticalBg : (modelData.priority === "ALTA" ? Theme.highBg : Theme.bgSurface)
-                border.color: modelData.priority === "CRÍTICA" ? Theme.criticalBorder : (modelData.priority === "ALTA" ? Theme.highBorder : Theme.borderDefault)
+                opacity: modelData.inhibited ? 0.65 : 1.0
+                color: modelData.priority === "CRÍTICA" ? Theme.criticalBg : (modelData.priority === "ALTA" ? Theme.highBg : Theme.warningBg)
+                border.color: modelData.priority === "CRÍTICA" ? Theme.criticalBorder : (modelData.priority === "ALTA" ? Theme.highBorder : Theme.warningBorder)
                 border.width: modelData.priority === "CRÍTICA" ? 2 : 1.5
 
                 RowLayout {
@@ -97,21 +98,29 @@ Item {
                         }
                         Text {
                             text: modelData.currentValue + " (" + modelData.threshold + ") · Desde " + modelData.since + " · Acción: " + modelData.recommendedAction
-                            font.family: Theme.fontFamily; font.pixelSize: 13; color: Theme.textSecondary
+                            font.family: Theme.fontFamily; font.pixelSize: 14; color: Theme.textSecondary
+                            elide: Text.ElideRight; Layout.fillWidth: true
+                        }
+                        Text {
+                            text: modelData.inhibited
+                                  ? ("INHIBIDA · " + modelData.inhibitReason)
+                                  : (modelData.acknowledged ? ("Reconocida por " + modelData.acknowledgedBy + " · " + modelData.acknowledgedAt) : "Sin reconocer")
+                            font.family: Theme.fontFamily; font.pixelSize: 13; font.bold: !modelData.acknowledged || modelData.inhibited
+                            color: Theme.textPrimary
                             elide: Text.ElideRight; Layout.fillWidth: true
                         }
                     }
 
                     Button {
-                        visible: !modelData.acknowledged
+                        visible: !modelData.acknowledged && !modelData.inhibited
                         text: "Reconocer"
-                        implicitHeight: PrototypeState.isPanel ? 48 : 38
+                        implicitHeight: PrototypeState.isPanel ? Theme.touchMinHeight : 38
                         onClicked: PrototypeState.acknowledgeAlarm(modelData.id)
                     }
 
                     Button {
                         text: "Ver detalle"
-                        implicitHeight: PrototypeState.isPanel ? 48 : 38
+                        implicitHeight: PrototypeState.isPanel ? Theme.touchMinHeight : 38
                         onClicked: PrototypeState.openAlarmDetail(modelData.id)
                         background: Rectangle { radius: 8; color: Theme.bgDark }
                         contentItem: Text { text: parent.text; color: "#FFF"; font.bold: true; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; leftPadding: 14; rightPadding: 14 }
