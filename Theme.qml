@@ -18,32 +18,46 @@ QtObject {
     readonly property color borderDefault: "#D0D5DD"
     readonly property color borderStrong: "#181A1F"
 
-    // Estados semánticos (siempre acompañados de forma de icono y texto)
-    readonly property color criticalMain: "#C62828"
-    readonly property color criticalBg: "#FCE8E8"
-    readonly property color criticalBorder: "#C62828"
+    // Estados semánticos (paleta reducida: neutros para la UI general, color reservado a alarmas y estado OK).
+    // Siempre acompañados de forma de icono y texto (RNF-03) y con contraste WCAG >= 4,5:1 (Q-13).
+    // Crítica (▲ rojo): fondo suave + insignia roja con texto blanco (6,47:1)
+    readonly property color criticalMain: "#B91C1C"
+    readonly property color criticalBg: "#FEE2E2"
+    readonly property color criticalBorder: "#B91C1C"
+    readonly property color criticalBadgeBg: "#B91C1C"
+    readonly property color criticalBadgeText: "#FFFFFF"
 
-    // Alta: texto #B45309 sobre #FEF3C7 (antes #D97706, 2,9:1)
-    readonly property color highMain: "#B45309"
-    readonly property color highBg: "#FEF3C7"
-    readonly property color highBorder: "#D97706"
+    // Alta (◆ naranja vivo): separada claramente del amarillo de Aviso en tono y luminancia
+    // Texto blanco sobre #C2410C (5,18:1); texto #C2410C sobre #FFEDD5 (4,52:1)
+    readonly property color highMain: "#C2410C"
+    readonly property color highBg: "#FFEDD5"
+    readonly property color highBorder: "#C2410C"
+    readonly property color highBadgeBg: "#C2410C"
+    readonly property color highBadgeText: "#FFFFFF"
 
-    // Aviso: texto #8A5A00 sobre #FFF8E1 (antes #B47B00, 3,4:1)
-    readonly property color warningMain: "#8A5A00"
-    readonly property color warningBg: "#FFF8E1"
-    readonly property color warningBorder: "#D99B00"
+    // Aviso (● amarillo puro): insignia #FACC15 con texto oscuro #181A1F (11,37:1),
+    // evitando el marrón/naranja oscuro que antes se confundía con Alta.
+    // Para texto sobre fondo claro se usa #854D0E (6,62:1 sobre #FEFCE8) o textPrimary.
+    readonly property color warningMain: "#854D0E"
+    readonly property color warningBg: "#FEFCE8"
+    readonly property color warningBorder: "#CA8A04"
+    readonly property color warningBadgeBg: "#FACC15"
+    readonly property color warningBadgeText: "#181A1F"
 
+    // Verde reservado únicamente a indicadores explícitos Normal / OK / Aprobada
     readonly property color normalMain: "#2E7D32"
     readonly property color normalBg: "#E8F5E9"
     readonly property color normalBorder: "#2E7D32"
 
-    readonly property color infoMain: "#1D4ED8"
-    readonly property color infoBg: "#EFF6FF"
-    readonly property color infoBorder: "#3B82F6"
+    // Informativo y selección en tonos neutros (pizarra) para no añadir más colores que compitan con las alarmas
+    readonly property color infoMain: "#374151"
+    readonly property color infoBg: "#F3F4F6"
+    readonly property color infoBorder: "#6B7280"
 
-    readonly property color manualMain: "#9A3412"
-    readonly property color manualBg: "#FFEDD5"
-    readonly property color manualBorder: "#EA580C"
+    // Modo Manual en gris oscuro de alto contraste (antes naranja, chocaba con alarmas Alta/Aviso)
+    readonly property color manualMain: "#181A1F"
+    readonly property color manualBg: "#E5E7EB"
+    readonly property color manualBorder: "#181A1F"
 
     readonly property color disabledBg: "#ECEEF1"
     readonly property color disabledText: "#6B7280"

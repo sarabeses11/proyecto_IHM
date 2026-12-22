@@ -127,7 +127,7 @@ Rectangle {
                     font.family: Theme.fontFamily
                     font.pixelSize: 14
                     font.bold: true
-                    color: PrototypeState.confirmIsDanger ? Theme.criticalMain : Theme.warningMain
+                    color: PrototypeState.confirmIsDanger ? Theme.criticalMain : Theme.textPrimary
                     wrapMode: Text.WordWrap
                 }
             }

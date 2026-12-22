@@ -74,13 +74,24 @@ Item {
                 height: visible ? (PrototypeState.isPanel ? 110 : 96) : 0
                 radius: Theme.radiusCard
                 opacity: modelData.inhibited ? 0.65 : 1.0
-                color: modelData.priority === "CRÍTICA" ? Theme.criticalBg : (modelData.priority === "ALTA" ? Theme.highBg : Theme.warningBg)
+                color: modelData.priority === "CRÍTICA" ? Theme.criticalBg : Theme.bgSurface
                 border.color: modelData.priority === "CRÍTICA" ? Theme.criticalBorder : (modelData.priority === "ALTA" ? Theme.highBorder : Theme.warningBorder)
-                border.width: modelData.priority === "CRÍTICA" ? 2 : 1.5
+                border.width: modelData.priority === "CRÍTICA" ? 2.5 : 1.5
+
+                // Franja lateral de severidad para distinguir prioridades sin llenar toda la pantalla de color
+                Rectangle {
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    width: 8
+                    radius: 4
+                    color: modelData.priority === "CRÍTICA" ? Theme.criticalBadgeBg : (modelData.priority === "ALTA" ? Theme.highBadgeBg : Theme.warningBadgeBg)
+                }
 
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: 14
+                    anchors.leftMargin: 20
                     spacing: 14
 
                     StatusPill {
@@ -113,7 +124,7 @@ Item {
 
                     Button {
                         visible: !modelData.acknowledged && !modelData.inhibited
-                        text: "Reconocer"
+                        text: "Silenciar y reconocer"
                         implicitHeight: PrototypeState.isPanel ? Theme.touchMinHeight : 38
                         onClicked: PrototypeState.acknowledgeAlarm(modelData.id)
                     }

@@ -231,9 +231,9 @@ Item {
                                 var hs = -(now - ghObj.actuators.heatingSince) / 3600.0
                                 var bx = xOfH(hs)
                                 var bw = Math.max(4, xOfH(0) - bx)
-                                ctx.fillStyle = "rgba(198, 40, 40, 0.16)"
+                                ctx.fillStyle = "rgba(185, 28, 28, 0.14)"
                                 ctx.fillRect(bx, padT, bw, gh)
-                                ctx.fillStyle = "#C62828"
+                                ctx.fillStyle = Theme.criticalMain
                                 ctx.font = Theme.canvasFont(13, true)
                                 var heatLbl = "Calefacción ON desde " + PrototypeState.fmtHM(ghObj.actuators.heatingSince)
                                 ctx.fillText(heatLbl, Math.min(bx, w - padR) - ctx.measureText(heatLbl).width - 6, padT + 14)
@@ -243,12 +243,12 @@ Item {
                             // Umbral de helada
                             if (root.isTemp) {
                                 var threshY = yOf(PrototypeState.frostTempThreshold)
-                                ctx.strokeStyle = "#C62828"
+                                ctx.strokeStyle = Theme.criticalMain
                                 ctx.lineWidth = 1.8
                                 ctx.setLineDash([6, 4])
                                 ctx.beginPath(); ctx.moveTo(padL, threshY); ctx.lineTo(w - padR, threshY); ctx.stroke()
                                 ctx.setLineDash([])
-                                ctx.fillStyle = "#C62828"
+                                ctx.fillStyle = Theme.criticalMain
                                 ctx.fillText("Umbral helada " + PrototypeState.frostTempThreshold + " °C", padL + 8, threshY + 16)
                             }
 
@@ -258,7 +258,7 @@ Item {
                             else if (root.variable === "T.ª exterior") pts = root.extSeries
                             else if (root.variable === "Humedad suelo") pts = root.soilSeries[root.ghId + root.sectorFilter.slice(-1)]
 
-                            ctx.strokeStyle = "#181A1F"
+                            ctx.strokeStyle = Theme.textPrimary
                             ctx.lineWidth = 2.6
                             if (root.variable === "Riego") {
                                 ctx.fillStyle = "#4B5563"
@@ -269,7 +269,7 @@ Item {
                                 }
                                 ctx.beginPath(); ctx.moveTo(padL, yOf(0)); ctx.lineTo(w - padR, yOf(0)); ctx.stroke()
                                 if (root.ghId === 3) {
-                                    ctx.fillStyle = "#B45309"
+                                    ctx.fillStyle = Theme.highMain
                                     ctx.font = Theme.canvasFont(13, true)
                                     ctx.fillText("Bomba 2 averiada desde ayer 22:15: sin riego posible", padL + 8, padT + 14)
                                 }
@@ -281,7 +281,7 @@ Item {
                                 }
                                 ctx.stroke()
                                 var last = pts[pts.length - 1]
-                                ctx.fillStyle = "#181A1F"
+                                ctx.fillStyle = Theme.textPrimary
                                 ctx.beginPath(); ctx.arc(xOfH(last[0]), yOf(last[1]), 4, 0, Math.PI * 2); ctx.fill()
                             }
 
@@ -300,13 +300,13 @@ Item {
                             }
                             var alarmAgo = (now - (3 * 3600 + 40 * 60)) / 3600.0
                             if (root.variable === "T.ª interior" && root.ghId === 1)
-                                eventMark(-alarmAgo, "03:40 AL-01", "#C62828")
+                                eventMark(-alarmAgo, "03:40 AL-01", Theme.criticalMain)
                             if (root.variable === "T.ª interior" && root.ghId === 2)
-                                eventMark(-(now - (2 * 3600 + 55 * 60)) / 3600.0, "02:55 AL-02", "#8A5A00")
+                                eventMark(-(now - (2 * 3600 + 55 * 60)) / 3600.0, "02:55 AL-02", Theme.warningMain)
                             if (root.variable === "Humedad suelo" && root.ghId === 3 && root.sectorFilter === "Sector B") {
                                 var lostAgo = (now - (3 * 3600 + 12 * 60)) / 3600.0
-                                eventMark(-lostAgo, "03:12 sin datos", "#C62828")
-                                ctx.fillStyle = "rgba(198, 40, 40, 0.10)"
+                                eventMark(-lostAgo, "03:12 sin datos", Theme.criticalMain)
+                                ctx.fillStyle = "rgba(185, 28, 28, 0.10)"
                                 ctx.fillRect(xOfH(-lostAgo), padT, xOfH(0) - xOfH(-lostAgo), gh)
                             }
                         }

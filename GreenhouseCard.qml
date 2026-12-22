@@ -4,6 +4,7 @@ import QtQuick.Layouts
 // Tarjeta de invernadero para C1 Vista general (legible a 2 metros en Panel, compacta en PC)
 // El estado se calcula a partir de la alarma activa más grave del invernadero (Q-04):
 // Crítica (rojo + triángulo), Alta (naranja + rombo), Aviso (amarillo + círculo) o Normal (verde + check)
+// Fondos neutros salvo en alarma crítica, para reducir el ruido cromático y destacar lo urgente.
 Rectangle {
     id: card
     property var greenhouse
@@ -13,24 +14,19 @@ Rectangle {
     readonly property string alarmSummary: greenhouse ? PrototypeState.greenhouseAlarmSummary(greenhouse.id) : ""
 
     radius: Theme.radiusCard
-    color: {
-        if (ghStatus === "ALARMA") return Theme.criticalBg
-        if (ghStatus === "ALTA") return Theme.highBg
-        if (ghStatus === "AVISO") return Theme.warningBg
-        return Theme.bgSurface
-    }
+    color: ghStatus === "ALARMA" ? Theme.criticalBg : Theme.bgSurface
     border.color: {
         if (ghStatus === "ALARMA") return Theme.criticalBorder
         if (ghStatus === "ALTA") return Theme.highBorder
         if (ghStatus === "AVISO") return Theme.warningBorder
         return Theme.borderStrong
     }
-    border.width: ghStatus !== "NORMAL" ? 2.5 : 1.5
+    border.width: ghStatus === "ALARMA" ? 2.5 : (ghStatus !== "NORMAL" ? 2 : 1.5)
 
     readonly property color summaryColor: {
         if (ghStatus === "ALARMA") return Theme.criticalMain
         if (ghStatus === "ALTA") return Theme.highMain
-        return Theme.warningMain
+        return Theme.textPrimary
     }
 
     MouseArea {

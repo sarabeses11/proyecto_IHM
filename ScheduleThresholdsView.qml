@@ -191,13 +191,13 @@ Item {
                     Layout.fillWidth: true
                     spacing: 8
                     Repeater {
-                        model: [ { id: 1, label: "Inv. 1 (Tomate)" }, { id: 2, label: "Inv. 2 (Tomate)" }, { id: 3, label: "Inv. 3 (Pimiento)" } ]
+                        model: PrototypeState.greenhouses
                         delegate: Rectangle {
                             height: Theme.controlHeight; width: gSel.implicitWidth + 24; radius: height / 2
                             color: root.selectedGh === modelData.id ? Theme.bgDark : Theme.bgSurface
                             border.color: Theme.borderStrong
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.selectedGh = modelData.id }
-                            Text { id: gSel; anchors.centerIn: parent; text: modelData.label; font.family: Theme.fontFamily; font.pixelSize: 14; font.bold: true; color: root.selectedGh === modelData.id ? "#FFF" : Theme.textPrimary }
+                            Text { id: gSel; anchors.centerIn: parent; text: "Inv. " + modelData.id + " (" + modelData.crop + ")"; font.family: Theme.fontFamily; font.pixelSize: 14; font.bold: true; color: root.selectedGh === modelData.id ? "#FFF" : Theme.textPrimary }
                         }
                     }
                 }
@@ -262,8 +262,35 @@ Item {
                     }
                 }
 
-                // Consignas de clima (con rangos)
-                Text { text: "Consignas de clima · Invernadero " + root.selectedGh; font.family: Theme.fontFamily; font.pixelSize: 14; font.bold: true; color: Theme.textPrimary }
+                // Consignas de clima (con rangos) y acceso directo a cambiar cultivo
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 10
+                    Text {
+                        Layout.fillWidth: true
+                        text: "Consignas de clima · Invernadero " + root.selectedGh + " (" + PrototypeState.getGreenhouse(root.selectedGh).crop + ")"
+                        font.family: Theme.fontFamily; font.pixelSize: 14; font.bold: true; color: Theme.textPrimary
+                        elide: Text.ElideRight
+                    }
+                    Button {
+                        visible: PrototypeState.canChangeCrop()
+                        text: "Cambiar cultivo"
+                        implicitHeight: 32
+                        font.family: Theme.fontFamily; font.pixelSize: 13; font.bold: true
+                        onClicked: PrototypeState.requestChangeCrop(PrototypeState.getGreenhouse(root.selectedGh))
+                        background: Rectangle {
+                            radius: 16
+                            color: parent.pressed ? "#E5E7EB" : Theme.bgSurface
+                            border.color: Theme.borderStrong
+                            border.width: 1.5
+                        }
+                        contentItem: Text {
+                            text: parent.text; font: parent.font; color: Theme.textPrimary
+                            horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+                            leftPadding: 12; rightPadding: 12
+                        }
+                    }
+                }
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 10
@@ -333,7 +360,7 @@ Item {
                             }
                             Button {
                                 visible: root.editableSchedule
-                                text: "Borrar"
+                                text: "Borrar turno"
                                 implicitHeight: 36
                                 onClicked: {
                                     PrototypeState.requestConfirm(
@@ -378,7 +405,7 @@ Item {
                             PrototypeState.requestConfirm(
                                 "Guardar programación de riego y clima",
                                 "Invernadero " + root.selectedGh + ": duración del turno " + root.schedDraft.irrDurationMin + " min, consignas " + root.schedDraft.minNightTemp + "–" + root.schedDraft.maxDayTemp + " °C.",
-                                "", "Guardar cambios", false,
+                                "", "Guardar programación", false,
                                 function() {
                                     root.schedSaved = Object.assign({}, root.schedDraft)
                                     PrototypeState.appendEvent("Configuración", "Inv. " + root.selectedGh, "Programación de riego y clima actualizada")
@@ -486,7 +513,7 @@ Item {
                     Button {
                         Layout.fillWidth: true
                         implicitHeight: 44
-                        text: "Cancelar"
+                        text: "Descartar cambios"
                         enabled: root.thrDirty
                         onClicked: root.thrDraft = root.currentThresholds()
                     }
@@ -503,7 +530,7 @@ Item {
                                 "Confirmar cambio de umbrales de alarma",
                                 "Helada crítica < " + d.frostTempThreshold + " °C (cierre +" + root.fmtNum(d.hysteresisDeg) + " °C durante " + d.hysteresisMin + " min), prealerta ext. < " + d.preAlertExtTemp + " °C e int. < " + d.preAlertIntTemp + " °C, alta > " + d.highTempThreshold + " °C. Re-aviso a los " + d.escalationNotifyMin + " min y protección automática a los " + d.escalationAutoHeatMin + " min.",
                                 "Se aplicará en la siguiente lectura del simulador.",
-                                "Guardar y aplicar",
+                                "Guardar umbrales",
                                 false,
                                 function() {
                                     PrototypeState.applyThresholds(d)

@@ -5,6 +5,7 @@ Canvas {
     id: root
     property string name: "home"
     property color iconColor: "#181A1F"
+    property color glyphColor: "#FFFFFF"
     property real strokeWidth: 2.0
 
     implicitWidth: 24
@@ -12,6 +13,7 @@ Canvas {
 
     onNameChanged: requestPaint()
     onIconColorChanged: requestPaint()
+    onGlyphColorChanged: requestPaint()
     onWidthChanged: requestPaint()
     onHeightChanged: requestPaint()
 
@@ -106,8 +108,8 @@ Canvas {
             ctx.moveTo(12, 3); ctx.lineTo(22, 20); ctx.lineTo(2, 20);
             ctx.closePath();
             ctx.fill();
-            ctx.strokeStyle = "#FFFFFF";
-            ctx.fillStyle = "#FFFFFF";
+            ctx.strokeStyle = glyphColor;
+            ctx.fillStyle = glyphColor;
             ctx.beginPath();
             ctx.moveTo(12, 9); ctx.lineTo(12, 14);
             ctx.stroke();
@@ -119,8 +121,8 @@ Canvas {
             ctx.moveTo(12, 2); ctx.lineTo(22, 12); ctx.lineTo(12, 22); ctx.lineTo(2, 12);
             ctx.closePath();
             ctx.fill();
-            ctx.strokeStyle = "#FFFFFF";
-            ctx.fillStyle = "#FFFFFF";
+            ctx.strokeStyle = glyphColor;
+            ctx.fillStyle = glyphColor;
             ctx.beginPath();
             ctx.moveTo(12, 7.5); ctx.lineTo(12, 13);
             ctx.stroke();
@@ -131,8 +133,8 @@ Canvas {
             ctx.beginPath();
             ctx.arc(12, 12, 9.5, 0, Math.PI * 2);
             ctx.fill();
-            ctx.strokeStyle = "#FFFFFF";
-            ctx.fillStyle = "#FFFFFF";
+            ctx.strokeStyle = glyphColor;
+            ctx.fillStyle = glyphColor;
             ctx.beginPath();
             ctx.arc(12, 8, 1.1, 0, Math.PI * 2);
             ctx.fill();
@@ -143,7 +145,7 @@ Canvas {
             ctx.beginPath();
             ctx.arc(12, 12, 9.5, 0, Math.PI * 2);
             ctx.fill();
-            ctx.strokeStyle = "#FFFFFF";
+            ctx.strokeStyle = glyphColor;
             ctx.beginPath();
             ctx.moveTo(7.5, 12.2); ctx.lineTo(10.8, 15.5); ctx.lineTo(16.8, 8.8);
             ctx.stroke();

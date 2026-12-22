@@ -31,7 +31,7 @@ Item {
             Item { Layout.fillWidth: true }
 
             Repeater {
-                model: ["Todos", "Tomate", "Pimiento"]
+                model: PrototypeState.activeCropFilters()
                 delegate: Rectangle {
                     height: Theme.touchMinHeight
                     width: lblF.implicitWidth + 32
@@ -140,7 +140,7 @@ Item {
                 spacing: 12
 
                 Repeater {
-                    model: ["Todos", "Tomate", "Pimiento"]
+                    model: PrototypeState.activeCropFilters()
                     delegate: Rectangle {
                         height: 36; width: fPc.implicitWidth + 28; radius: 18
                         color: PrototypeState.cropFilter === modelData ? Theme.bgDark : Theme.bgSurface
@@ -343,8 +343,8 @@ Item {
                         radius: 10
                         opacity: modelData.inhibited ? 0.6 : 1.0
                         color: modelData.priority === "CRÍTICA" ? Theme.criticalBg : Theme.bgSurface
-                        border.color: modelData.priority === "CRÍTICA" ? Theme.criticalBorder : Theme.borderDefault
-                        border.width: modelData.priority === "CRÍTICA" ? 1.8 : 1
+                        border.color: modelData.priority === "CRÍTICA" ? Theme.criticalBorder : (modelData.priority === "ALTA" ? Theme.highBorder : Theme.warningBorder)
+                        border.width: modelData.priority === "CRÍTICA" ? 2 : 1.5
 
                         MouseArea {
                             anchors.fill: parent
@@ -359,7 +359,8 @@ Item {
 
                             AppIcon {
                                 name: modelData.priority === "CRÍTICA" ? "alert-triangle" : (modelData.priority === "ALTA" ? "alert-diamond" : "info-circle")
-                                iconColor: modelData.priority === "CRÍTICA" ? Theme.criticalMain : (modelData.priority === "ALTA" ? Theme.highMain : Theme.warningMain)
+                                iconColor: modelData.priority === "CRÍTICA" ? Theme.criticalBadgeBg : (modelData.priority === "ALTA" ? Theme.highBadgeBg : Theme.warningBadgeBg)
+                                glyphColor: modelData.priority === "CRÍTICA" ? Theme.criticalBadgeText : (modelData.priority === "ALTA" ? Theme.highBadgeText : Theme.warningBadgeText)
                                 implicitWidth: 22; implicitHeight: 22
                             }
                             ColumnLayout {

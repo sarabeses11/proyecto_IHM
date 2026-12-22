@@ -16,6 +16,17 @@ Rectangle {
         color: Theme.borderDefault
     }
 
+    readonly property color alarmBadgeBg: {
+        if (PrototypeState.criticalAlarmCount > 0) return Theme.criticalBadgeBg
+        if (PrototypeState.highAlarmCount > 0) return Theme.highBadgeBg
+        return Theme.warningBadgeBg
+    }
+    readonly property color alarmBadgeText: {
+        if (PrototypeState.criticalAlarmCount > 0) return Theme.criticalBadgeText
+        if (PrototypeState.highAlarmCount > 0) return Theme.highBadgeText
+        return Theme.warningBadgeText
+    }
+
     readonly property var panelItems: [
         { route: "overview", label: "Inicio", icon: "home", badge: 0, visible: true },
         { route: "alarms", label: "Alarmas", icon: "bell", badge: PrototypeState.criticalAlarmCount + PrototypeState.highAlarmCount + PrototypeState.warningAlarmCount, visible: true },
@@ -85,11 +96,11 @@ Rectangle {
                             anchors.topMargin: -4
                             anchors.rightMargin: -10
                             width: 20; height: 20; radius: 10
-                            color: modelData.route === "alarms" ? Theme.criticalMain : Theme.infoMain
+                            color: modelData.route === "alarms" ? nav.alarmBadgeBg : Theme.infoMain
                             Text {
                                 anchors.centerIn: parent
                                 text: modelData.badge
-                                color: "#FFF"
+                                color: modelData.route === "alarms" ? nav.alarmBadgeText : "#FFF"
                                 font.pixelSize: 12
                                 font.bold: true
                             }
@@ -133,11 +144,11 @@ Rectangle {
                     Rectangle {
                         visible: modelData.badge > 0
                         width: 22; height: 22; radius: 11
-                        color: modelData.route === "alarms" ? Theme.criticalMain : Theme.infoMain
+                        color: modelData.route === "alarms" ? nav.alarmBadgeBg : Theme.infoMain
                         Text {
                             anchors.centerIn: parent
                             text: modelData.badge
-                            color: "#FFF"
+                            color: modelData.route === "alarms" ? nav.alarmBadgeText : "#FFF"
                             font.pixelSize: 12
                             font.bold: true
                         }

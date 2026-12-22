@@ -211,7 +211,7 @@ Item {
                             // El autor puede cancelar su propia propuesta pendiente (H3, Q-11)
                             Button {
                                 visible: modelData.status === "Pendiente" && modelData.author === PrototypeState.currentUserName
-                                text: root.panel ? "Cancelar" : "Cancelar propuesta"
+                                text: "Cancelar propuesta"
                                 Layout.minimumWidth: implicitWidth
                                 implicitHeight: Theme.controlHeight
                                 onClicked: PrototypeState.requestCancelProposal(modelData)

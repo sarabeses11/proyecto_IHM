@@ -52,7 +52,7 @@ Item {
         signal activated()
 
         radius: Theme.radiusCard
-        color: !allowed ? Theme.disabledBg : (fault ? Theme.highBg : (active ? Theme.bgDark : Theme.bgSurface))
+        color: !allowed ? Theme.disabledBg : (fault ? Theme.bgSurface : (active ? Theme.bgDark : Theme.bgSurface))
         border.color: !allowed ? Theme.borderDefault : (fault ? Theme.highBorder : Theme.borderStrong)
         border.width: fault ? 2.5 : 2
         implicitHeight: Theme.touchCriticalHeight
@@ -117,9 +117,32 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 0
-                Text {
-                    text: gh.name + " · " + gh.crop
-                    font.family: Theme.fontFamily; font.pixelSize: 22; font.bold: true; color: Theme.textPrimary
+                RowLayout {
+                    spacing: 10
+                    Text {
+                        text: gh.name + " · " + gh.crop
+                        font.family: Theme.fontFamily; font.pixelSize: 22; font.bold: true; color: Theme.textPrimary
+                    }
+                    Button {
+                        visible: PrototypeState.canChangeCrop()
+                        text: "Cambiar cultivo"
+                        implicitHeight: root.panel ? 40 : 32
+                        font.family: Theme.fontFamily
+                        font.pixelSize: 13
+                        font.bold: true
+                        onClicked: PrototypeState.requestChangeCrop(gh)
+                        background: Rectangle {
+                            radius: 16
+                            color: parent.pressed ? "#E5E7EB" : Theme.bgSurface
+                            border.color: Theme.borderStrong
+                            border.width: 1.5
+                        }
+                        contentItem: Text {
+                            text: parent.text; font: parent.font; color: Theme.textPrimary
+                            horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+                            leftPadding: 12; rightPadding: 12
+                        }
+                    }
                 }
                 RowLayout {
                     spacing: 8
@@ -129,7 +152,7 @@ Item {
                         visible: root.alarmSummary !== ""
                         text: root.alarmSummary
                         font.family: Theme.fontFamily; font.pixelSize: 14; font.bold: true
-                        color: root.ghStatus === "ALARMA" ? Theme.criticalMain : (root.ghStatus === "ALTA" ? Theme.highMain : Theme.warningMain)
+                        color: root.ghStatus === "ALARMA" ? Theme.criticalMain : (root.ghStatus === "ALTA" ? Theme.highMain : Theme.textPrimary)
                         elide: Text.ElideRight
                     }
                 }

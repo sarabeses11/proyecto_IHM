@@ -57,16 +57,16 @@ Item {
                     }
                 }
 
-                // Bus de red visual
+                // Bus de red visual (neutro cuando funciona para reducir variedad de color)
                 Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 40
                     radius: 8
-                    color: PrototypeState.controllerConnected ? Theme.normalBg : Theme.criticalBg
-                    border.color: PrototypeState.controllerConnected ? Theme.normalBorder : Theme.criticalBorder
+                    color: PrototypeState.controllerConnected ? Theme.bgPage : Theme.criticalBg
+                    border.color: PrototypeState.controllerConnected ? Theme.borderStrong : Theme.criticalBorder
                     RowLayout {
                         anchors.centerIn: parent; spacing: 10
-                        AppIcon { name: "network"; iconColor: PrototypeState.controllerConnected ? Theme.normalMain : Theme.criticalMain; implicitWidth: 20; implicitHeight: 20 }
+                        AppIcon { name: "network"; iconColor: PrototypeState.controllerConnected ? Theme.textPrimary : Theme.criticalMain; implicitWidth: 20; implicitHeight: 20 }
                         Text {
                             text: (PrototypeState.isPanel ? "BUS DE CAMPO · último paquete " : "BUS DE CAMPO CONTROLADOR ↔ 3 INVERNADEROS · Último paquete: ") + PrototypeState.lastDataTime
                             font.pixelSize: 13; font.bold: true; color: Theme.textPrimary
@@ -92,7 +92,7 @@ Item {
                             readonly property bool fault: modelData.status !== "OK"
                             readonly property bool selected: PrototypeState.selectedComponentId === modelData.id
                             readonly property string prio: root.nodePriority(modelData)
-                            color: !nodeTile.fault ? Theme.bgSurface : (prio === "CRÍTICA" ? Theme.criticalBg : (prio === "AVISO" ? Theme.warningBg : Theme.highBg))
+                            color: !nodeTile.fault ? Theme.bgSurface : (prio === "CRÍTICA" ? Theme.criticalBg : Theme.bgSurface)
                             border.color: nodeTile.selected ? Theme.bgDark : (!nodeTile.fault ? Theme.borderDefault : (prio === "CRÍTICA" ? Theme.criticalBorder : (prio === "AVISO" ? Theme.warningBorder : Theme.highBorder)))
                             border.width: nodeTile.selected ? 3 : (nodeTile.fault ? 2 : 1)
 

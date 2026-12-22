@@ -10,6 +10,9 @@ Item {
     readonly property var al: PrototypeState.getAlarm(PrototypeState.selectedAlarmId)
     readonly property bool isCritical: al !== null && al.priority === "CRÍTICA"
     readonly property bool isHigh: al !== null && al.priority === "ALTA"
+    readonly property color prioBadgeBg: isCritical ? Theme.criticalBadgeBg : (isHigh ? Theme.highBadgeBg : Theme.warningBadgeBg)
+    readonly property color prioBadgeText: isCritical ? Theme.criticalBadgeText : (isHigh ? Theme.highBadgeText : Theme.warningBadgeText)
+    readonly property color prioBorder: isCritical ? Theme.criticalBorder : (isHigh ? Theme.highBorder : Theme.warningBorder)
     readonly property color prioColor: isCritical ? Theme.criticalMain : (isHigh ? Theme.highMain : Theme.warningMain)
     readonly property bool panel: PrototypeState.isPanel
 
@@ -38,9 +41,9 @@ Item {
             Layout.fillHeight: true
             Layout.minimumWidth: 300
             radius: Theme.radiusCard
-            color: isCritical ? Theme.criticalBg : (isHigh ? Theme.highBg : Theme.warningBg)
-            border.color: isCritical ? Theme.criticalBorder : (isHigh ? Theme.highBorder : Theme.warningBorder)
-            border.width: 2.5
+            color: isCritical ? Theme.criticalBg : Theme.bgSurface
+            border.color: root.prioBorder
+            border.width: isCritical ? 2.5 : 2
 
             ColumnLayout {
                 anchors.fill: parent
@@ -52,7 +55,8 @@ Item {
                     spacing: 12
                     AppIcon {
                         name: isCritical ? "alert-triangle" : (isHigh ? "alert-diamond" : "info-circle")
-                        iconColor: root.prioColor
+                        iconColor: root.prioBadgeBg
+                        glyphColor: root.prioBadgeText
                         implicitWidth: 40; implicitHeight: 40
                     }
                     ColumnLayout {
@@ -61,7 +65,7 @@ Item {
                         Text {
                             text: al ? (al.priority + " · " + al.id) : ""
                             font.family: Theme.fontFamily; font.pixelSize: 15; font.bold: true
-                            color: root.prioColor
+                            color: isCritical ? Theme.criticalMain : (isHigh ? Theme.highMain : Theme.textPrimary)
                         }
                         Text {
                             Layout.fillWidth: true
@@ -104,7 +108,7 @@ Item {
                     Rectangle {
                         radius: 12; color: Theme.bgSurface; border.color: Theme.borderDefault
                         height: 30; width: trTxt.implicitWidth + 18
-                        Text { id: trTxt; anchors.centerIn: parent; text: al ? al.trend : ""; font.family: Theme.fontFamily; font.pixelSize: 14; font.bold: true; color: root.prioColor }
+                        Text { id: trTxt; anchors.centerIn: parent; text: al ? al.trend : ""; font.family: Theme.fontFamily; font.pixelSize: 14; font.bold: true; color: isCritical ? Theme.criticalMain : (isHigh ? Theme.highMain : Theme.textPrimary) }
                     }
                 }
 
@@ -156,7 +160,7 @@ Item {
                             var lo = Math.min.apply(null, vals) - 1, hi = Math.max.apply(null, vals) + 1
                             function yOf(v) { return h - (v - lo) / (hi - lo) * h }
                             // Umbral
-                            ctx.strokeStyle = "#C62828"
+                            ctx.strokeStyle = Theme.criticalMain
                             ctx.lineWidth = 1.5
                             ctx.setLineDash([5, 4])
                             ctx.beginPath()
@@ -164,7 +168,7 @@ Item {
                             ctx.stroke()
                             ctx.setLineDash([])
                             // Serie (cada 10 min)
-                            ctx.strokeStyle = "#181A1F"
+                            ctx.strokeStyle = Theme.textPrimary
                             ctx.lineWidth = 2.5
                             ctx.beginPath()
                             for (var i = 0; i < series.length; i++) {
@@ -173,7 +177,7 @@ Item {
                             }
                             ctx.stroke()
                             // Punto actual
-                            ctx.fillStyle = "#C62828"
+                            ctx.fillStyle = Theme.criticalMain
                             ctx.beginPath()
                             ctx.arc(w - 8, yOf(series[series.length - 1]), 5, 0, Math.PI * 2)
                             ctx.fill()
@@ -250,7 +254,7 @@ Item {
                             "Confirmar acción recomendada (" + al.id + ")",
                             al.recommendedAction + "\nInvernadero afectado: " + al.greenhouseLabel + ".",
                             al.actionWarning,
-                            "Ejecutar ahora",
+                            "Ejecutar acción",
                             root.isCritical,
                             function() { PrototypeState.executeRecommendedForAlarm(al.id); }
                         )

@@ -17,7 +17,8 @@ QtObject {
     property int selectedGreenhouseId: 1
     property string selectedAlarmId: "AL-01"
     property string selectedComponentId: "B2"
-    property string cropFilter: "Todos" // Todos, Tomate, Pimiento
+    property string cropFilter: "Todos" // Todos o cualquiera de los cultivos activos
+    readonly property var availableCrops: ["Tomate", "Pimiento", "Pepino", "Berenjena", "Lechuga"]
 
     // Usuario y rol activo (RF-15, RF-20)
     // Roles: "agricultor" (Antonio), "operaria" (Lucía), "instalador" (Raúl)
@@ -458,6 +459,57 @@ QtObject {
 
     function hasActiveAlarmForGreenhouse(ghId) {
         return alarmsForGreenhouse(ghId).length > 0;
+    }
+
+    // Cultivos presentes actualmente en los invernaderos (para el filtro dinámico de C1)
+    function activeCropFilters() {
+        var list = ["Todos"];
+        for (var i = 0; i < greenhouses.length; i++) {
+            var c = greenhouses[i].crop;
+            if (list.indexOf(c) === -1) list.push(c);
+        }
+        return list;
+    }
+
+    function canChangeCrop() {
+        return currentUserRole === "operaria" || currentUserRole === "instalador";
+    }
+
+    function changeGreenhouseCrop(ghId, newCrop) {
+        var g = getGreenhouse(ghId);
+        if (!g || !newCrop || g.crop === newCrop) return;
+        var oldCrop = g.crop;
+        updateGreenhouse(ghId, { crop: newCrop }, null);
+        // Mantener coherente la etiqueta de las alarmas asociadas a este invernadero
+        var alCopy = alarms.slice();
+        for (var i = 0; i < alCopy.length; i++) {
+            if (alCopy[i].greenhouseId === ghId) {
+                alCopy[i] = Object.assign({}, alCopy[i], { greenhouseLabel: g.name + " · " + newCrop });
+            }
+        }
+        alarms = alCopy;
+        // Si el filtro activo ya no coincide con ningún invernadero, volver a "Todos"
+        if (cropFilter !== "Todos" && activeCropFilters().indexOf(cropFilter) === -1) {
+            cropFilter = "Todos";
+        }
+        appendEvent("Configuración", "Inv. " + ghId, "Cultivo cambiado de " + oldCrop + " a " + newCrop);
+        showToast("Cultivo de " + g.name + " cambiado a " + newCrop);
+    }
+
+    function requestChangeCrop(gh) {
+        if (!gh || !canChangeCrop()) return;
+        requestConfirm(
+            "Cambiar cultivo · " + gh.name,
+            "Cultivo actual: " + gh.crop + ". Selecciona el nuevo cultivo asignado a " + gh.name + ".",
+            "Se actualizará el cultivo en la vista general, las alarmas y la programación.",
+            "Guardar cultivo",
+            false,
+            function(sel) {
+                var chosen = sel[0];
+                if (chosen && chosen !== gh.crop) changeGreenhouseCrop(gh.id, chosen);
+            },
+            [ { label: "Nuevo cultivo", options: availableCrops } ]
+        );
     }
 
     // ---------------- Permisos por rol (matriz Tarea 3 apartado 4.c + RF-15 + RF-20) ----------------

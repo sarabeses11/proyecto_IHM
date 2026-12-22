@@ -11,25 +11,35 @@ Rectangle {
     color: {
         if (!PrototypeState.controllerConnected) return Theme.criticalBg
         if (PrototypeState.criticalAlarmCount > 0) return Theme.criticalBg
-        if (PrototypeState.highAlarmCount > 0) return Theme.highBg
-        if (PrototypeState.warningAlarmCount > 0) return Theme.warningBg
         return Theme.bgSurface
     }
 
     readonly property var topAlarm: PrototypeState.getMostSevereAlarm()
     readonly property int ctrlH: PrototypeState.isPanel ? Theme.touchMinHeight : 32
 
-    function prioColor(p) {
+    function prioBadgeBg(p) {
+        if (p === "CRÍTICA") return Theme.criticalBadgeBg
+        if (p === "ALTA") return Theme.highBadgeBg
+        return Theme.warningBadgeBg
+    }
+
+    function prioBadgeText(p) {
+        if (p === "CRÍTICA") return Theme.criticalBadgeText
+        if (p === "ALTA") return Theme.highBadgeText
+        return Theme.warningBadgeText
+    }
+
+    function prioTextColor(p) {
         if (p === "CRÍTICA") return Theme.criticalMain
         if (p === "ALTA") return Theme.highMain
-        return Theme.warningMain
+        return Theme.textPrimary
     }
 
     Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        height: 2
+        height: 2.5
         color: {
             if (!PrototypeState.controllerConnected || PrototypeState.criticalAlarmCount > 0) return Theme.criticalBorder
             if (PrototypeState.highAlarmCount > 0) return Theme.highBorder
@@ -91,7 +101,12 @@ Rectangle {
                     iconColor: {
                         if (!PrototypeState.controllerConnected) return Theme.criticalMain
                         if (!bar.topAlarm) return Theme.normalMain
-                        return bar.prioColor(bar.topAlarm.priority)
+                        return bar.prioBadgeBg(bar.topAlarm.priority)
+                    }
+                    glyphColor: {
+                        if (!PrototypeState.controllerConnected) return "#FFFFFF"
+                        if (!bar.topAlarm) return "#FFFFFF"
+                        return bar.prioBadgeText(bar.topAlarm.priority)
                     }
                     implicitWidth: 22
                     implicitHeight: 22
@@ -109,7 +124,7 @@ Rectangle {
                         color: {
                             if (!PrototypeState.controllerConnected) return Theme.criticalMain
                             if (!bar.topAlarm) return Theme.normalMain
-                            return bar.prioColor(bar.topAlarm.priority)
+                            return bar.prioTextColor(bar.topAlarm.priority)
                         }
                         text: {
                             if (!PrototypeState.controllerConnected)
@@ -150,14 +165,16 @@ Rectangle {
                         delegate: Rectangle {
                             visible: modelData.count > 0
                             radius: 10
-                            color: bar.prioColor(modelData.prio)
+                            color: bar.prioBadgeBg(modelData.prio)
+                            border.color: modelData.prio === "AVISO" ? Theme.warningBorder : "transparent"
+                            border.width: modelData.prio === "AVISO" ? 1 : 0
                             implicitHeight: PrototypeState.isPanel ? 30 : 24
                             implicitWidth: cntTxt.implicitWidth + 16
                             Text {
                                 id: cntTxt
                                 anchors.centerIn: parent
                                 text: modelData.glyph + " " + modelData.count
-                                color: "#FFFFFF"
+                                color: bar.prioBadgeText(modelData.prio)
                                 font.family: Theme.fontFamily
                                 font.pixelSize: PrototypeState.isPanel ? 15 : 13
                                 font.bold: true
@@ -277,7 +294,7 @@ Rectangle {
         Button {
             id: frostBtn
             visible: !PrototypeState.isPanel
-            text: "Demo: simular helada"
+            text: "Demo: simular helada (AL-01)"
             implicitHeight: bar.ctrlH
             font.family: Theme.fontFamily
             font.pixelSize: 13
